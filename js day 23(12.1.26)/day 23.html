@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 23</title>
+
+</head>
+<body>
+    <h1>task 1 </h1>
+
+Create a registration form and display submitted data in a summary section.
+
+    <form id="registrationForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <input type="submit" value="Register">
+    </form>
+
+    <h2>Submitted Data Summary:</h2>
+    <div id="summary"></div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const summaryDiv = document.getElementById('summary');
+            summaryDiv.innerHTML = `
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Password:</strong> ${'*'.repeat(password.length)}</p>
+            `;
+
+            this.reset();
+        });
+    </script>   
+    <hr>
+
+
+    <h1>task 2 </h1>
+    Create a login form and show a welcome message after successful validation
+    <form id="loginForm">
+        <label for="loginEmail">Email:</label>
+        <input type="email" id="loginEmail" name="loginEmail" required><br><br>
+
+        <label for="loginPassword">Password:</label>
+        <input type="password" id="loginPassword" name="loginPassword" required><br><br>
+
+        <input type="submit" value="Login">
+    </form>
+    <h2>Welcome Message:</h2>
+    <div id="welcomeMessage"></div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Simple validation (for demonstration purposes)
+            if(email && password) {
+                const welcomeDiv = document.getElementById('welcomeMessage');
+                welcomeDiv.innerHTML = `<p>Welcome, ${email}!</p>`;
+            } else {
+                alert('Please enter both email and password.');
+            }
+
+            this.reset();
+        }); 
+    </script>
+<hr>
+
+<h1>task 3 </h1>
+
+Disable the submit button until all required fields are filled.
+
+
+<form id="completeForm">
+    <label for="fullName">Full Name:</label>
+    <input type="text" id="fullName" name="fullName" required><br><br>
+
+    <label for="fullEmail">Email:</label>
+    <input type="email" id="fullEmail" name="fullEmail" required><br><br>
+
+    <label for="fullPassword">Password:</label>
+    <input type="password" id="fullPassword" name="fullPassword" required><br><br>
+
+    <input type="submit" id="submitBtn" value="Submit" disabled>        
+</form>
+<script>
+    const completeForm = document.getElementById('completeForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    completeForm.addEventListener('input', function() {
+        const allFilled = Array.from(completeForm.elements)
+            .filter(el => el.tagName === 'INPUT' && el.type !== 'submit')
+            .every(input => input.value.trim() !== '');
+
+        submitBtn.disabled = !allFilled;
+    });
+
+    completeForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Form submitted successfully!');
+        this.reset();
+        submitBtn.disabled = true;
+    }); 
+</script>
+
+<hr>
+
+<h1>task 4 </h1>
+Show inline error messages for invalid form inputs.
+<form id="errorForm">
+    <label for="errorName">Name:</label>
+    <input type="text" id="errorName" name="errorName" required>
+    <span id="nameError" style="color:red; display:none;"> Name is required.</span><br><br>
+
+    <label for="errorEmail">Email:</label>
+    <input type="email" id="errorEmail" name="errorEmail" required>
+    <span id="emailError" style="color:red; display:none;"> Valid email is required.</span><br><br>
+
+    <label for="errorPassword">Password:</label>
+    <input type="password" id="errorPassword" name="errorPassword" required>
+    <span id="passwordError" style="color:red; display:none;"> Password is required.</span><br><br>
+
+    <input type="submit" value="Submit">        
+</form>
+<script>
+
+    document.getElementById('errorForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        let valid = true;
+
+        const name = document.getElementById('errorName');
+        const email = document.getElementById('errorEmail');
+        const password = document.getElementById('errorPassword');  
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        nameError.style.display = 'none';
+        emailError.style.display = 'none';
+        passwordError.style.display = 'none';
+        if(name.value.trim() === '') {
+            nameError.style.display = 'inline';
+            valid = false;
+        }
+        if(email.value.trim() === '' || !email.value.includes('@')) {
+            emailError.style.display = 'inline';
+            valid = false;
+        }
+        if(password.value.trim() === '') {
+            passwordError.style.display = 'inline';
+            valid = false;
+        }
+        if(valid) {
+            alert('Form submitted successfully!');
+            this.reset();
+        }
+    });
+</script>
+<hr>
+
+<h1>task 5 </h1>
+Create a form and clear all fields after successful submission
+<form id="clearForm">
+    <label for="clearName">Name:</label>
+    <input type="text" id="clearName" name="clearName" required><br><br>
+
+    <label for="clearEmail">Email:</label>
+    <input type="email" id="clearEmail" name="clearEmail" required><br><br>
+
+    <label for="clearPassword">Password:</label>
+    <input type="password" id="clearPassword" name="clearPassword" required><br><br>
+
+    <input type="submit" value="Submit">        
+</form>
+<script>
+    document.getElementById('clearForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Form submitted successfully!');
+        this.reset();
+    });
+</script>
+<hr>
+
+
+<h1>task 6 </h1>
+Display total number of form submissions on the page.
+
+<form id="countForm">
+    <label for="countName">Name:</label>
+    <input type="text" id="countName" name="countName" required><br><br>
+
+    <label for="countEmail">Email:</label>
+    <input type="email" id="countEmail" name="countEmail" required><br><br>
+
+    <input type="submit" value="Submit">    
+</form>
+<h2>Total Submissions: <span id="submissionCount">0</span></h2>
+<script>
+    let submissionCount = 0;
+
+    document.getElementById('countForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        submissionCount++;
+        document.getElementById('submissionCount').textContent = submissionCount; this.reset();
+    
+    }); 
+</script>
+<hr>
+
+<h1>task 7 </h1>
+Create a contact form and show a success message without page reload
+
+<form id="contactForm">
+    <label for="contactName">Name:</label>
+    <input type="text" id="contactName" name="contactName" required><br><br>
+
+    <label for="contactEmail">Email:</label>
+    <input type="email" id="contactEmail" name="contactEmail" required><br><br>
+
+    <label for="contactMessage">Message:</label><br>
+    <textarea id="contactMessage" name="contactMessage" required></textarea><br><br>
+
+    <input type="submit" value="Send Message">  
+</form>
+<h2 id="contactSuccessMessage" style="color:green; display:none;">Your message has been sent successfully!</h2>
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const successMessage = document.getElementById('contactSuccessMessage');
+        successMessage.style.display = 'block';
+        this.reset();
+    });
+</script>
+<hr>
+
+<h1>task 8 </h1>
+
+Highlight required fields in a form using CSS
+<form id="highlightForm">
+    <label for="highlightName">Name:</label>
+    <input type="text" id="highlightName" name="highlightName" class="required-field" required><br><br>
+
+    <label for="highlightEmail">Email:</label>
+    <input type="email" id="highlightEmail" name="highlightEmail" class="required-field" required><br><br>
+
+    <label for="highlightPassword">Password:</label>
+    <input type="password" id="highlightPassword" name="highlightPassword" class="required-field" required><br><br>
+
+    <input type="submit" value="Submit">    
+</form>
+<style>
+    .required-field {
+        border: 2px solid orange;
+        padding: 5px;
+    }
+</style>
+    <hr>
+    <h1>task 9 </h1>
+
+Create a profile form and preview entered data live.
+<form id="profileForm">
+    <label for="profileName">Name:</label>
+    <input type="text" id="profileName" name="profileName" required><br><br>
+
+    <label for="profileEmail">Email:</label>
+    <input type="email" id="profileEmail" name="profileEmail" required><br><br>
+
+    <label for="profileBio">Bio:</label><br>
+    <textarea id="profileBio" name="profileBio" required></textarea><br><br>    
+
+    <h2>Live Preview:</h2>
+    <div id="livePreview">
+        <p><strong>Name:</strong> <span id="previewName"></span></p>
+        <p><strong>Email:</strong> <span id="previewEmail"></span></p>
+        <p><strong>Bio:</strong> <span id="previewBio"></span></p>
+    </div>
+</form>
+<script>
+    document.getElementById('profileForm').addEventListener('input', function() {
+        document.getElementById('previewName').textContent = document.getElementById('profileName').value;
+        document.getElementById('previewEmail').textContent = document.getElementById('profileEmail').value;
+        document.getElementById('previewBio').textContent = document.getElementById('profileBio').value;
+    }); 
+</script>
+<hr>
+
+<h1>task 10 </h1>
+
+Create a password confirmation check in a form.
+<form id="passwordForm">
+    <label for="passwordMain">Password:</label>
+    <input type="password" id="passwordMain" name="passwordMain" required><br><br>
+
+    <label for="passwordConfirm">Confirm Password:</label>
+    <input type="password" id="passwordConfirm" name="passwordConfirm" required><br><br>
+
+    <span id="passwordErrorMsg" style="color:red; display:none;">Passwords do not match.</span><br><br>
+
+    <input type="submit" value="Submit">    
+
+</form>
+<script>
+
+    document.getElementById('passwordForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const passwordMain = document.getElementById('passwordMain').value;
+        const passwordConfirm = document.getElementById('passwordConfirm').value;
+        const passwordErrorMsg = document.getElementById('passwordErrorMsg');
+
+        if(passwordMain !== passwordConfirm) {
+            passwordErrorMsg.style.display = 'inline';
+        } else {
+            passwordErrorMsg.style.display = 'none';
+            alert('Form submitted successfully!');
+            this.reset();
+        }
+    }); 
+</script>
+<hr>
+
+<h1>task 11 </h1>
+Show form field values in a table after submission.
+<form id="tableForm">
+    <label for="tableName">Name:</label>
+    <input type="text" id="tableName" name="tableName" required><br><br>
+
+    <label for="tableEmail">Email:</label>
+    <input type="email" id="tableEmail" name="tableEmail" required><br><br>
+
+    <input type="submit" value="Submit">    
+</form>
+<h2>Submitted Data:</h2>
+<table id="dataTable" border="1" style="display:none;">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+</table>
+<script>
+    document.getElementById('tableForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('tableName').value;
+        const email = document.getElementById('tableEmai').value;
+
+        const dataTable = document.getElementById('dataTable');
+        const newRow = dataTable.insertRow();
+        const nameCell = newRow.insertCell(0);
+        const emailCell = newRow.insertCell(1);     
+        nameCell.textContent = name;
+        emailCell.textContent = email;
+        dataTable.style.display = 'table';
+        this.reset();
+    });
+</script>
+<hr>
+
+<h1>task 12 </h1>
+Create a simple dashboard layout with header, sidebar, and content area
+<div style="display: flex; height: 400px; border: 1px solid #000;">
+    <div style="width: 20%; background-color: #f0f0f0; padding: 10px;">
+        <h3>Sidebar</h3>
+        <ul>
+            <li>Home</li>
+            <li>Profile</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+    <div style="width: 80%; padding: 10px;">
+        <h2>Dashboard Content Area</h2>
+        <p>This is where the main content will be displayed.</p>
+    </div>  
+</div>
+<hr>
+
+<h1>task 13 </h1>
+Display current date and time in the dashboard header.
+<div style="border: 1px solid #000; padding: 10px; margin-bottom: 10px;">
+    <h2>Dashboard Header</h2>
+    <p id="dateTimeDisplay"></p>
+</div>
+<script>
+    function updateDateTime() {
+        const now = new Date();
+        const dateTimeString = now.toLocaleString();
+        document.getElementById('dateTimeDisplay').textContent = dateTimeString;
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();   
+</script>
+<hr>
+
+<h1>task 14 </h1>
+
+Create a settings form and save values using localStorage.
+<form id="settingsForm">
+    <label for="setting1">Setting 1:</label>
+    <input type="text" id="setting1" name="setting1" required><br><br>
+
+    <label for="setting2">Setting 2:</label>
+    <input type="text" id="setting2" name="setting2" required><br><br>
+
+    <input type="submit" value="Save Settings"> 
+</form>
+<script>
+    const settingsForm = document.getElementById('settingsForm');
+
+    // Load saved settings on page load
+    window.onload = function() {
+        if(localStorage.getItem('setting1')) {
+            document.getElementById('setting1').value = localStorage.getItem('setting1');
+        }
+        if(localStorage.getItem('setting2')) {
+            document.getElementById('setting2').value = localStorage.getItem('setting2');
+        }
+    };
+
+    settingsForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const setting1 = document.getElementById('setting1').value;
+        const setting2 = document.getElementById('setting2').value;
+
+        localStorage.setItem('setting1', setting1);
+        localStorage.setItem('setting2', setting2);
+
+        alert('Settings saved successfully!');
+    }); 
+</script>
+<hr>
+
+<h1>task 15 </h1>
+Load saved settings automatically when the page reloads
+
+<form id="autoSettingsForm">
+    <label for="autoSetting1">Setting 1:</label>
+    <input type="text" id="autoSetting1" name="autoSetting1" required><br><br>
+
+    <label for="autoSetting2">Setting 2:</label>
+    <input type="text" id="autoSetting2" name="autoSetting2" required><br><br>
+
+    <input type="submit" value="Save Settings"> 
+</form>
+<script>
+
+
+    const autoSettingsForm = document.getElementById('autoSettingsForm');
+
+    // Load saved settings on page load
+    window.onload = function() {
+        if(localStorage.getItem('autoSetting1')) {
+            document.getElementById('autoSetting1').value = localStorage.getItem('autoSetting1');
+        }
+        if(localStorage.getItem('autoSetting2')) {
+            document.getElementById('autoSetting2').value = localStorage.getItem('autoSetting2');
+        }
+    };
+
+    autoSettingsForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const autoSetting1 = document.getElementById('autoSetting1').value;
+        const autoSetting2 = document.getElementById('autoSetting2').value;
+
+        localStorage.setItem('autoSetting1', autoSetting1);
+        localStorage.setItem('autoSetting2', autoSetting2);
+
+        alert('Settings saved successfully!');
+    }); 
+</script>
+<hr>
+
+<h1>task 16 </h1>
+
+Create a feedback form and calculate average rating.
+<form id="feedbackForm">
+    <label for="feedbackName">Name:</label>
+    <input type="text" id="feedbackName" name="feedbackName" required><br><br>
+
+    <label for="feedbackRating">Rating (1-5):</label>
+    <input type="number" id="feedbackRating" name="feedbackRating" min="1" max="5" required><br><br>
+
+    <input type="submit" value="Submit Feedback">   
+</form>
+<h2>Average Rating: <span id="averageRating">0</span></h2>
+<script>
+    let totalRating = 0;
+    let ratingCount = 0;
+
+    document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const rating = parseInt(document.getElementById('feedbackRating').value);
+        totalRating += rating;
+        ratingCount++;
+
+        const average = (totalRating / ratingCount).toFixed(2);
+        document.getElementById('averageRating').textContent = average;
+
+        this.reset();
+    }); 
+</script>
+<hr>
+
+<h1>task 17 </h1>
+show character count for feedback textarea
+
+<form id="charCountForm">
+    <label for="feedbackText">Feedback:</label><br>
+    <textarea id="feedbackText" name="feedbackText" required></textarea><br><br>
+    <span>Character Count: <span id="charCount">0</span></span><br><br>
+    <input type="submit" value="Submit Feedback">
+</form>
+<script>
+    const feedbackText = document.getElementById('feedbackText');
+    const charCount = document.getElementById('charCount');
+
+    feedbackText.addEventListener('input', function() {
+        charCount.textContent = feedbackText.value.length;
+    });
+
+    document.getElementById('charCountForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Feedback submitted successfully!');
+        this.reset();
+        charCount.textContent = '0';
+    });
+</script>
+<hr>
+
+<h1>task 18 </h1>
+
+Disable form submission when validation fails.
+<form id="validateForm">
+    <label for="validateEmail">Email:</label>
+    <input type="email" id="validateEmail" name="validateEmail" required><br><br>
+
+    <label for="validatePassword">Password:</label>
+    <input type="password" id="validatePassword" name="validatePassword" required><br><br>
+
+    <input type="submit" value="Submit">    
+</form>
+<script>
+    document.getElementById('validateForm').addEventListener('submit', function(event) {
+        const email = document.getElementById('validateEmail').value;
+        const password = document.getElementById('validatePassword').value;
+
+        if(email.trim() === '' || password.trim() === '') {
+            event.preventDefault();
+            alert('Please fill in all required fields.');
+        } else {
+            alert('Form submitted successfully!');
+            this.reset();
+        }
+    }); 
+</script>
+<hr>
+
+<h1>task 19 </h1>
+Create a form with radio buttons and display selected option
+<form id="radioForm">
+    <label>Select your favorite color:</label><br>
+    <input type="radio" id="colorRed" name="favoriteColor" value="Red" required>
+    <label for="colorRed">Red</label><br>
+    <input type="radio" id="colorBlue" name="favoriteColor" value="Blue">
+    <label for="colorBlue">Blue</label><br>
+    <input type="radio" id="colorGreen" name="favoriteColor" value="Green">
+    <label for="colorGreen">Green</label><br><br>
+
+    <input type="submit" value="Submit">        
+</form>
+<h2>Selected Color: <span id="selectedColor">None</span></h2>
+<script>
+    document.getElementById('radioForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const selectedColor = document.querySelector('input[name="favoriteColor"]:checked').value;
+        document.getElementById('selectedColor').textContent = selectedColor;
+
+        this.reset();
+    });
+</script>
+<hr>
+
+<h1>task 20 </h1>
+Create a dashboard card showing total users count (static value).
+<div style="border: 1px solid #000; padding: 10px; width: 200px; text-align: center;">
+    <h3>Total Users</h3>
+    <p style="font-size: 24px; font-weight: bold;">1500</p> 
+</div>
+<hr>
+
+<h1>task 21 </h1>
+Show different messages based on form input values.
+<form id="messageForm">
+    <label for="ageInput">Enter your age:</label>
+    <input type="number" id="ageInput" name="ageInput" required><br><br>
+
+    <input type="submit" value="Submit">    
+</form>
+<h2 id="ageMessage"></h2>
+<script>
+    document.getElementById('messageForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const age = parseInt(document.getElementById('ageInput').value);
+        const ageMessage = document.getElementById('ageMessage');
+
+        if(age < 18) {
+            ageMessage.textContent = 'You are a minor.';
+        } else if(age >= 18 && age < 65) {
+            ageMessage.textContent = 'You are an adult.';
+        } else {
+            ageMessage.textContent = 'You are a senior citizen.';
+        }
+
+        this.reset();
+    });     
+</script>
+<hr>
+
+<h1>task 22 </h1>
+Create a simple search box to filter dashboard items.
+<input type="text" id="searchBox" placeholder="Search items..."><br><br>
+<ul id="itemList">  
+    <li>Dashboard</li>
+    <li>Profile</li>
+    <li>Settings</li>
+    <li>Reports</li>
+    <li>Analytics</li>  
+</ul>
+<script>
+    document.getElementById('searchBox').addEventListener('input', function() {
+        const filter = this.value.toLowerCase();
+        const items = document.getElementById('itemList').getElementsByTagName('li');
+
+        Array.from(items).forEach(function(item) {
+            const text = item.textContent || item.innerText;
+            item.style.display = text.toLowerCase().includes(filter) ? '' : 'none';
+        });
+    }); 
+</script>
+<hr>
+
+<h1>task 23 </h1>
+Display a loading message while form is being submitted.
+<form id="loadingForm">
+    <label for="loadingName">Name:</label>
+    <input type="text" id="loadingName" name="loadingName" required><br><br>
+
+    <label for="loadingEmail">Email:</label>
+    <input type="email" id="loadingEmail" name="loadingEmail" required><br><br>
+
+    <input type="submit" value="Submit">        
+</form>
+<h2 id="loadingMessage" style="color:blue; display:none;">Submitting, please wait...</h2>
+<script>
+    document.getElementById('loadingForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const loadingMessage = document.getElementById('loadingMessage');
+        loadingMessage.style.display = 'block';
+
+        // Simulate form submission delay
+        setTimeout(() => {
+            loadingMessage.style.display = 'none';
+            alert('Form submitted successfully!');
+            this.reset();
+        }, 2000);
+    }); 
+
+</script>
+<hr>
+
+<h1>
+
+task 24
+</h1>
+.Reset form fields using a reset button.
+<form id="resetForm">
+    <label for="resetName">Name:</label>
+    <input type="text" id="resetName" name="resetName" required><br><br>
+
+    <label for="resetEmail">Email:</label>
+    <input type="email" id="resetEmail" name="resetEmail" required><br><br>
+
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset Form"> 
+</form>
+<script>    
+    document.getElementById('resetForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Form submitted successfully!');
+        this.reset();
+    }); 
+</script>
+
+<hr>
+<h1>task 25 </h1>
+Create a form with a dropdown and display selected value.
+
+<form id="dropdownForm">
+    <label for="dropdownSelect">Choose an option:</label>
+    <select id="dropdownSelect" name="dropdownSelect" required>
+        <option value="" disabled selected>Select your option</option>
+        <option value="Option 1">Option 1</option>
+        <option value="Option 2">Option 2</option>
+        <option value="Option 3">Option 3</option>
+    </select><br><br>
+
+    <input type="submit" value="Submit">    
+</form> 
+<h2>Selected Option: <span id="selectedOption">None</span></h2>
+<script>
+    document.getElementById('dropdownForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const selectedOption = document.getElementById('dropdownSelect').value;
+        document.getElementById('selectedOption').textContent = selectedOption;
+
+        this.reset();
+    });
+</script>
+<hr>
+
+<h1>task 26 </h1>
+Create a multi-step form and navigate between steps
+<form id="multiStepForm">
+    <div id="step1" class="form-step">
+        <h2>Step 1: Personal Info</h2>
+        <label for="multiName">Name:</label>
+        <input type="text" id="multiName" name="multiName" required><br><br>
+        <button type="button" id="toStep2">Next</button>
+    </div>
+
+    <div id="step2" class="form-step" style="display:none;">
+        <h2>Step 2: Contact Info</h2>
+        <label for="multiEmail">Email:</label>
+        <input type="email" id="multiEmail" name="multiEmail" required><br><br>
+        <button type="button" id="toStep1">Back</button>
+        <button type="submit">Submit</button>
+    </div>  
+</form>
+<script>
+    const toStep2Btn = document.getElementById('toStep2');
+    const toStep1Btn = document.getElementById('toStep1');
+    const step1Div = document.getElementById('step1');
+    const step2Div = document.getElementById('step2');
+
+    toStep2Btn.addEventListener('click', function() {
+        if(document.getElementById('multiName').value.trim() !== '') {
+            step1Div.style.display = 'none';
+            step2Div.style.display = 'block';
+        } else {
+            alert('Please enter your name.');
+        }
+    });
+
+    toStep1Btn.addEventListener('click', function() {
+        step2Div.style.display = 'none';
+        step1Div.style.display = 'block';
+    });
+
+    document.getElementById('multiStepForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Form submitted successfully!');
+        this.reset();
+        step2Div.style.display = 'none';
+        step1Div.style.display = 'block';
+    });
+</script>
+    <hr>
+
+    <h1>task 27 </h1>
+    Validate each step of the form before moving to the next step   
+
+    <form id="validatedMultiStepForm">
+        <div id="validatedStep1" class="form-step">
+            <h2>Step 1: Personal Info</h2>
+            <label for="validatedMultiName">Name:</label>
+            <input type="text" id="validatedMultiName" name="validatedMultiName" required><br><br>
+            <button type="button" id="validatedToStep2">Next</button>
+        </div>
+
+        <div id="validatedStep2" class="form-step" style="display:none;">
+            <h2>Step 2: Contact Info</h2>
+            <label for="validatedMultiEmail">Email:</label>
+            <input type="email" id="validatedMultiEmail" name="validatedMultiEmail" required><br><br>
+            <button type="button" id="validatedToStep1">Back</button>
+            <button type="submit">Submit</button>
+        </div>  
+    </form>
+    <script>
+        const validatedToStep2Btn = document.getElementById('validatedToStep2');
+        const validatedToStep1Btn = document.getElementById('validatedToStep1');
+        const validatedStep1Div = document.getElementById('validatedStep1');
+        const validatedStep2Div = document.getElementById('validatedStep2');
+
+        validatedToStep2Btn.addEventListener('click', function() {
+            if(document.getElementById('validatedMultiName').value.trim() !== '') {
+                validatedStep1Div.style.display = 'none';
+                validatedStep2Div.style.display = 'block';
+            } else {
+                alert('Please enter your name.');
+            }
+        });
+
+        validatedToStep1Btn.addEventListener('click', function() {
+            validatedStep2Div.style.display = 'none';
+            validatedStep1Div.style.display = 'block';
+        });
+
+        document.getElementById('validatedMultiStepForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            if(document.getElementById('validatedMultiEmail').value.trim() !== '') {
+                alert('Form submitted successfully!');
+                this.reset();
+                validatedStep2Div.style.display = 'none';
+                validatedStep1Div.style.display = 'block';
+            } else {
+                alert('Please enter your email.');
+            }
+        });
+    </script>
+    <hr>
+
+<h1>task 28 </h1>
+Create a dashboard table and add new rows dynamically from form data.
+<form id="dashboardTableForm">
+    <label for="dashboardName">Name:</label>
+    <input type="text" id="dashboardName" name="dashboardName" required><br><br>
+
+    <label for="dashboardEmail">Email:</label>
+    <input type="email" id="dashboardEmail" name="dashboardEmail" required><br><br>
+
+    <input type="submit" value="Add to Table">  
+</form>
+<h2>Dashboard Table:</h2>
+<table id="dashboardDataTable" border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>   
+</table>
+<script>
+    document.getElementById('dashboardTableForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('dashboardName').value;
+        const email = document.getElementById('dashboardEmail').value;
+
+        const dashboardDataTable = document.getElementById('dashboardDataTable');
+        const newRow = dashboardDataTable.insertRow();
+        const nameCell = newRow.insertCell(0);
+        const emailCell = newRow.insertCell(1);     
+        nameCell.textContent = name;
+        emailCell.textContent = email;
+
+        this.reset();
+    }); 
+</script>
+<hr>
+
+    <h1>task 29 </h1>
+
+Edit a table row data using form inputs.
+
+<form id="editTableForm">
+    <label for="editName">Name:</label>
+    <input type="text" id="editName" name="editName" required><br><br>
+
+    <label for="editEmail">Email:</label>
+    <input type="email" id="editEmail" name="editEmail" required><br><br>
+
+    <input type="submit" value="Update Table Row">  
+</form>
+<h2>Editable Table:</h2>
+<table id="editableDataTable" border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>   
+    <tr>
+        <td id="tableNameCell">John Doe</td>
+        <td id="tableEmailCell">    
+            john.doe@example.com
+        </td>   
+    </tr>
+</table>
+<script>
+    document.getElementById('editTableForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('editName').value;
+        const email = document.getElementById('editEmail').value;
+
+        document.getElementById('tableNameCell').textContent = name;
+        document.getElementById('tableEmailCell').textContent = email;
+
+        this.reset();
+    });     
+</script>
+<hr>
+
+<h1>task 30 </h1>
+Delete a table row with confirmation.
+<form id="deleteTableForm">
+    <label for="deleteName">Name:</label>
+    <input type="text" id="deleteName" name="deleteName" required><br><br>
+
+    <input type="submit" value="Delete Table Row">  
+</form>
+<h2>Deletable Table:</h2>
+<table id="deletableDataTable" border="1">
+    <tr>
+        <th>Name</th>
+    </tr>   
+    <tr>
+        <td>Jane Smith</td>
+    </tr>
+    <tr>
+        <td>Bob Johnson</td>
+    </tr>
+</table>
+<script>
+    document.getElementById('deleteTableForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+        const nameToDelete = document.getElementById('deleteName ').value;
+        const table = document.getElementById('deletableDataTable'); 
+        let rowFound = false;   
+        for(let i = 1; i < table.rows.length; i++) {
+            if(table.rows[i].cells[0].textContent === nameToDelete) {
+                rowFound = true;
+                if(confirm(`Are you sure you want to delete the row with name: ${nameToDelete}?`)) {
+                    table.deleteRow(i);
+                    alert('Row deleted successfully!');
+                }
+                break;
+            }
+        }       
+        if(!rowFound) {
+            alert('Name not found in the table.');
+        }
+        this.reset();
+    });
+</script>
+<hr>
+
+<h1>task 31 </h1>
+
+Create a dashboard filter to show specific data only
+
+<input type="text" id="dashboardFilterBox" placeholder="Filter names..."><br><br>
+<ul id="dashboardItemList">
+    <li>Alice</li>
+    <li>Bob</li>
+    <li>Charlie</li>
+    <li>David</li>
+    <li>Eve</li>
+
+</ul>
+<script>
+    document.getElementById('dashboardFilterBox').addEventListener('input', function() {
+        const filter = this.value.toLowerCase();
+        const items = document.getElementById('dashboardItemList').getElementsByTagName('li');
+
+        Array.from(items).forEach(function(item) {
+            const text = item.textContent || item.innerText;
+            item.style.display = text.toLowerCase().includes(filter) ? '' : 'none';
+        });
+    });     
+</script>
+<hr>
+
+    <h1>task 32 </h1>
+.Display total number of records in the dashboard table.
+
+<table id="recordCountTable" border="1">
+    <tr>
+        <th>Name</th>
+    </tr>   
+    <tr>
+        <td>Anna</td>
+    </tr>
+    <tr>
+        <td>Brian</td>
+    </tr>
+    <tr>
+        <td>Catherine</td>
+    </tr>   
+</table>
+<h2>Total Records: <span id="totalRecords">0</span></h2>    
+<script>
+    function updateRecordCount() {
+        const table = document.getElementById('recordCountTable');
+        const rowCount = table.rows.length - 1; // Exclude header row
+        document.getElementById('totalRecords').textContent = rowCount;
+    }
+    updateRecordCount();
+</script>
+<hr>
+
+<h1>task 33 </h1>
+Create a form that auto-saves data while typing.
+<form id="autoSaveForm">
+    <label for="autoSaveName">Name:</label>
+    <input type="text" id="autoSaveName" name="autoSaveName" required><br><br>
+
+    <label for="autoSaveEmail">Email:</label>
+    <input type="email" id="autoSaveEmail" name="autoSaveEmail" required><br><br>
+
+    <input type="submit" value="Submit">    
+</form>
+<script>
+    const autoSaveName = document.getElementById('autoSaveName');
+    const autoSaveEmail = document.getElementById('autoSaveEmail');
+
+    // Load saved data on page load
+    window.onload = function() {
+        if(localStorage.getItem('autoSaveName')) {
+            autoSaveName.value = localStorage.getItem('autoSaveName');
+        }
+        if(localStorage.getItem('autoSaveEmail')) {
+            autoSaveEmail.value = localStorage.getItem('autoSaveEmail');
+        }
+    };
+
+    autoSaveName.addEventListener('input', function() {
+        localStorage.setItem('autoSaveName', this.value);
+    });
+
+    autoSaveEmail.addEventListener('input', function() {
+        localStorage.setItem('autoSaveEmail', this.value);
+    });
+
+    document.getElementById('autoSaveForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Form submitted successfully!');
+        this.reset();
+        localStorage.removeItem('autoSaveName');
+        localStorage.removeItem('autoSaveEmail');
+    }); 
+</script>
+<hr>
+
+<h1>task 34 </h1>
+
+Restore auto-saved form data on page reload
+<form id="restoreAutoSaveForm">
+    <label for="restoreName">Name:</label>
+    <input type="text" id="restoreName" name="restoreName" required><br><br>
+
+    <label for="restoreEmail">Email:</label>
+    <input type="email" id="restoreEmail" name="restoreEmail" required><br><br>
+
+    <input type="submit" value="Submit">    
+</form>
+<script>
+    const restoreName = document.getElementById('restoreName');
+    const restoreEmail = document.getElementById('restoreEmail');
+
+    // Load saved data on page load
+    window.onload = function() {
+        if(localStorage.getItem('restoreName')) {
+            restoreName.value = localStorage.getItem('restoreName');
+        }
+        if(localStorage.getItem('restoreEmail')) {
+            restoreEmail.value = localStorage.getItem('restoreEmail');
+        }
+    };
+
+    restoreName.addEventListener('input', function() {
+        localStorage.setItem('restoreName', this.value);
+    });
+
+    restoreEmail.addEventListener('input', function() {
+        localStorage.setItem('restoreEmail', this.value);
+    });
+
+    document.getElementById('restoreAutoSaveForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Form submitted successfully!');
+        this.reset();
+        localStorage.removeItem('restoreName');
+        localStorage.removeItem('restoreEmail');
+    }); 
+</script>
+<hr>
+<h1>task 35 </h1>
+Create a dashboard notification message area.
+<div style="border: 1px solid #000; padding: 10px; width: 300px;">
+    <h3>Notifications</h3>
+    <div id="notificationArea">
+        <p>No new notifications.</p>
+    </div>
+    <button id="addNotificationBtn">Add Notification</button>   
+</div>
+<script>
+    document.getElementById('addNotificationBtn').addEventListener('click', function() {
+        const notificationArea = document.getElementById('notificationArea');
+        const newNotification = document.createElement('p');
+        newNotification.textContent = 'You have a new notification at ' + new Date().toLocaleTimeString();
+        notificationArea.appendChild(newNotification);
+    });
+</script>   
+<hr>
+
+<h1>task 36 </h1>
+.Show success or error notifications based on user actions
+<div style="border: 1px solid #000; padding: 10px; width: 300px;">
+    <h3>Action Notifications</h3>
+    <div id="actionNotificationArea"></div>
+    <button id="successActionBtn">Perform Successful Action</button>
+    <button id="errorActionBtn">Perform Error Action</button>   
+</div>
+<script>    
+    const actionNotificationArea = document.getElementById('actionNotificationArea');
+
+    document.getElementById('successActionBtn').addEventListener('click', function() {
+        const successMessage = document.createElement('p');
+        successMessage.style.color = 'green';
+        successMessage.textContent = 'Action completed successfully at ' + new Date().toLocaleTimeString();
+        actionNotificationArea.appendChild(successMessage);
+    });
+
+    document.getElementById('errorActionBtn').addEventListener('click', function() {
+        const errorMessage = document.createElement('p');
+        errorMessage.style.color = 'red';
+        errorMessage.textContent = 'An error occurred during the action at ' + new Date().toLocaleTimeString();
+        actionNotificationArea.appendChild(errorMessage);
+    }); 
+</script>
+<hr>
+
+    <h1>task 37 </h1>
+    Create a form with conditional fields (show/hide based on selection).
+<form id="conditionalForm"> 
+    <label for="userType">Select User Type:</label>
+    <select id="userType" name="userType" required>
+        <option value="" disabled selected>Select your option</option>
+        <option value="student">Student</option>
+        <option value="professional">Professional</option>
+    </select><br><br>
+
+    <div id="studentFields" style="display:none;">
+        <label for="schoolName">School Name:</label>
+        <input type="text" id="schoolName" name="schoolName"><br><br>
+    </div>
+
+    <div id="professionalFields" style="display:none;">
+        <label for="companyName">Company Name:</label>
+        <input type="text" id="companyName" name="companyName"><br><br>
+    </div>
+
+    <input type="submit" value="Submit">    
+</form>
+<script>
+    document.getElementById('userType').addEventListener('change', function() {
+        const studentFields = document.getElementById('studentFields');
+        const professionalFields = document.getElementById('professionalFields');
+
+        if(this.value === 'student') {
+            studentFields.style.display = 'block';
+            professionalFields.style.display = 'none';
+        } else if(this.value === 'professional') {
+            studentFields.style.display = 'none';
+            professionalFields.style.display = 'block';
+        } else {
+            studentFields.style.display = 'none';
+            professionalFields.style.display = 'none';
+        }
+    });
+
+    document.getElementById('conditionalForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Form submitted successfully!');
+        this.reset();
+        document.getElementById('studentFields').style.display = 'none';
+        document.getElementById('professionalFields').style.display = 'none';
+    });     
+
+</script>   
+<hr>
+
+<h1>task 38 </h1>
+Disable dashboard actions for invalid form state.
+<form id="disableActionForm">
+    <label for="disableName">Name:</label>
+    <input type="text" id="disableName" name="disableName" required><br><br>
+
+    <input type="submit" id="disableSubmitBtn" value="Submit" disabled>     
+</form>
+<script>
+    const disableNameInput = document.getElementById('disableName');
+    const disableSubmitBtn = document.getElementById('disableSubmitBtn');
+
+    disableNameInput.addEventListener('input', function() {
+        disableSubmitBtn.disabled = this.value.trim() === '';
+    });
+
+    document.getElementById('disableActionForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Form submitted successfully!');
+        this.reset();
+        disableSubmitBtn.disabled = true;
+    });
+</script>
+<hr>
+
+<h1>task 39 </h1>
+
+Create a responsive dashboard layout using CSS
+<style>
+    .dashboard-container {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .dashboard-header, .dashboard-sidebar, .dashboard-content {
+        border: 1px solid #000;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    .dashboard-header {
+        width: 100%;
+        background-color: #f0f0f0;
+    }
+    .dashboard-sidebar {
+        width: 25%;
+        background-color: #e0e0e0;
+    }
+    .dashboard-content {
+        width: 75%;
+        background-color: #ffffff;
+    }
+    @media (max-width: 600px) {
+        .dashboard-sidebar, .dashboard-content {
+            width: 100%;
+        }
+    }   
+</style>
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>Dashboard Header</h2>
+    </div>
+    <div class="dashboard-sidebar">
+        <h3>Sidebar</h3>
+        <ul>
+            <li>Home</li>
+            <li>Profile</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+    <div class="dashboard-content">
+        <h2>Content Area</h2>
+        <p>This is where the main content will be displayed.</p>
+    </div>  
+</div>
+<hr>
+
+<h1>task 40 </h1>
+
+Adjust dashboard layout for mobile view using media queries
+<style>
+    .responsive-dashboard {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .responsive-header, .responsive-sidebar, .responsive-content {
+        border: 1px solid #000;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    .responsive-header {
+        width: 100%;
+        background-color: #f0f0f0;
+    }
+    .responsive-sidebar {
+        width: 30%;
+        background-color: #e0e0e0;
+    }
+    .responsive-content {
+        width: 70%;
+        background-color: #ffffff;
+    }
+    @media (max-width: 600px) {
+        .responsive-sidebar, .responsive-content {
+            width: 100%;
+        }
+    }   
+</style>
+<div class="responsive-dashboard">
+    <div class="responsive-header">
+        <h2>Responsive Dashboard Header</h2>
+    </div>
+    <div class="responsive-sidebar">
+        <h3>Sidebar</h3>
+        <ul>
+            <li>Home</li>
+            <li>Profile</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+    <div class="responsive-content">
+        <h2>Content Area</h2>
+        <p>This is where the main content will be displayed.</p>
+    </div>      
+</div>
+</div>
+<hr>
+
+<h1>task 41 </h1>
+Highlight active menu item in dashboard sidebar.
+<style>
+    .active-menu-item {
+        background-color: #d0d0d0;
+        font-weight: bold;
+    }   
+</style>
+
+<div style="border: 1px solid #000; padding: 10px; width: 200px;">
+    <h3>Dashboard Sidebar</h3>
+    <ul id="dashboardMenu">
+        <li class="active-menu-item">Home</li>
+        <li>Profile</li>
+        <li>Settings</li>
+        <li>Reports</li>
+    </ul>   
+</div>
+<script>
+    const menuItems = document.querySelectorAll('#dashboardMenu li');
+
+    menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+            menuItems.forEach(i => i.classList.remove('active-menu-item'));
+            this.classList.add('active-menu-item');
+        });
+    }); 
+</script>
+<hr>
+
+<h1>task 42 </h1>
+Create a dashboard logout button and clear stored data.
+
+<button id="logoutBtn">Logout</button>
+<script>
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+        if(confirm('Are you sure you want to logout? This will clear all stored data.')) {
+            localStorage.clear();
+            alert('You have been logged out and all stored data has been cleared.');
+        }
+    }); 
+</script>
+<hr>
+
+<h1>task 43 </h1>
+.Show last login time in the dashboard.
+
+<div style="border: 1px solid #000; padding: 10px; width: 300px;">
+    <h3>Dashboard</h3>
+    <p id="lastLoginTime">Last Login Time: Never</p>    
+</div>
+<script>
+    window.onload = function() {
+        const lastLogin = localStorage.getItem('lastLoginTime');
+        if(lastLogin) {
+            document.getElementById('lastLoginTime').textContent = 'Last Login Time: ' + lastLogin;
+        } else {
+            document.getElementById('lastLoginTime').textContent = 'Last Login Time: Never';
+        }
+
+        const currentLoginTime = new Date().toLocaleString();
+        localStorage.setItem('lastLoginTime', currentLoginTime);
+    };  
+
+</script>
+<hr>    
+
+
+<h1>task 44 </h1>
+
+Create a form to update profile details and reflect changes in UI.
+<form id="profileForm">
+    <label for="profileName">Name:</label>
+    <input type="text" id="profileName" name="profileName" required><br><br>
+
+    <label for="profileEmail">Email:</label>
+    <input type="email" id="profileEmail" name="profileEmail" required><br><br>
+
+    <input type="submit" value="Update Profile">    
+</form>
+<h2>Profile Details:</h2>
+<p id="displayProfileName">Name: Not set</p>
+<p id="displayProfileEmail">Email: Not set</p>
+<script>
+    document.getElementById('profileForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('profileName').value;
+        const email = document.getElementById('profileEmail').value;
+
+        document.getElementById('displayProfileName').textContent = 'Name: ' + name;
+        document.getElementById('displayProfileEmail').textContent = 'Email: ' + email;
+
+        alert('Profile updated successfully!');
+        this.reset();
+    }); 
+</script>
+<hr>
+
+<h1>task 45 </h1>
+Create a dashboard widget that updates data on button click
+<div style="border: 1px solid #000; padding: 10px; width: 300px;">
+    <h3>Dashboard Widget</h3>
+    <p>Data Value: <span id="dataValue">0</span></p>
+    <button id="updateDataBtn">Update Data</button> 
+</div>
+<script>
+    let dataValue = 0;
+    document.getElementById('updateDataBtn').addEventListener('click', function() {
+        dataValue = Math.floor(Math.random() * 100) + 1; // Random value between 1 and 100
+        document.getElementById('dataValue').textContent = dataValue;
+    });
+</script>
+<hr>
+
+<h1>task 46 </h1>
+.Prevent duplicate entries in dashboard table
+<form id="noDuplicateForm">
+    <label for="noDuplicateName">Name:</label>
+    <input type="text" id="noDuplicateName" name="noDuplicateName" required><br><br>
+
+    <input type="submit" value="Add to Table">  
+</form>
+<h2>Dashboard Table:</h2>
+
+<table id="noDuplicateDataTable" border="1">
+    <tr>
+        <th>Name</th>
+    </tr>
+</table>
+<script>
+    document.getElementById('noDuplicateForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('noDuplicateName').value;
+        const table = document.getElementById('noDuplicateDataTable');
+        let isDuplicate = false;
+
+        // Check for duplicates
+        for(let i = 1; i < table.rows.length; i++) {
+            if(table.rows[i].cells[0].textContent === name) {
+                isDuplicate = true;
+                break;
+            }
+        }
+
+        if(isDuplicate) {
+            alert('Duplicate entry! This name already exists in the table.');
+        } else {
+            const newRow = table.insertRow();
+            const nameCell = newRow.insertCell(0);     
+            nameCell.textContent = name;
+            alert('Entry added successfully!');
+        }
+
+        this.reset();
+    }); 
+</script>
+<hr>
+
+<h1>task 47 </h1>
+Create a dashboard summary section showing totals
+
+<div style="border: 1px solid #000; padding: 10px; width: 300px;">
+    <h3>Dashboard Summary</h3>
+    <p>Total Users: <span id="totalUsers">1500</span></p>
+    <p>Total Sales: <span id="totalSales">$25000</span></p>
+    <p>Total Orders: <span id="totalOrders">320</span></p>  
+</div>
+<hr>
+
+<h1>task 48 </h1>
+.Show confirmation before resetting dashboard data.
+
+<button id="resetDashboardBtn">Reset Dashboard Data</button>
+<script>    
+    document.getElementById('resetDashboardBtn').addEventListener('click', function() {
+        if(confirm('Are you sure you want to reset the dashboard data? This action cannot be undone.')) {
+            alert('Dashboard data has been reset.');
+            // Add logic to reset dashboard data here
+        }
+    });
+</script>
+<hr>
+
+<h1>task 49 </h1>
+
+.Create a form submission history section.
+<form id="historyForm">
+    <label for="historyName">Name:</label>
+    <input type="text" id="historyName" name="historyName" required><br><br>
+
+    <input type="submit" value="Submit">    
+</form>
+<h2>Submission History:</h2>
+<ul id="submissionHistory"></ul>
+<script>
+    document.getElementById('historyForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('historyName').value;
+        const historyList = document.getElementById('submission History');
+        const newEntry = document.createElement('li');  
+        newEntry.textContent = `Submitted Name: ${name} at ${new Date().toLocaleTimeString()}`;
+        historyList.appendChild(newEntry);
+        this.reset();
+    });
+</script>
+<hr>
+
+<h1>task 50 </h1>
+
+Build a simple admin-style dashboard combining form, table, and summary.
+
+<form id="adminDashboardForm">
+    <h2>Add User</h2>
+    <label for="adminUserName">Name:</label>
+    <input type="text" id="adminUserName" name="adminUserName" required><br><br>
+
+    <label for="adminUserEmail">Email:</label>
+    <input type="email" id="adminUserEmail" name="adminUserEmail" required><br><br>
+
+    <input type="submit" value="Add User">      
+</form>
+<h2>Users Table:</h2>
+<table id="adminUsersTable" border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>   
+</table>
+<h2>Summary:</h2>
+<p>Total Users: <span id="adminTotalUsers">0</span></p>
+<script>
+    document.getElementById('adminDashboardForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('adminUserName').value;
+        const email = document.getElementById('adminUserEmail').value;
+
+        const adminUsersTable = document.getElementById('adminUsersTable');
+        const newRow = adminUsersTable.insertRow(); 
+        const nameCell = newRow.insertCell(0);
+
+        const emailCell = newRow.insertCell(1);
+        nameCell.textContent = name;
+        emailCell.textContent = email;
+        // Update total users count
+        const totalUsersElem = document.getElementById('adminTotalUsers');  
+
+        totalUsersElem.textContent = parseInt(totalUsersElem.textContent) + 1;  
+        alert('User added successfully!');  
+        this.reset();
+    });
+</script>
+<hr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
